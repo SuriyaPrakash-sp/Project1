@@ -42,12 +42,15 @@
       var valid = true;
 
       function setError(fieldWrap, input, errorEl, msg) {
+        input.setAttribute('aria-describedby', errorEl.id);
         if (msg) {
           fieldWrap.classList.add('invalid');
+          input.setAttribute('aria-invalid', 'true');
           errorEl.textContent = msg;
           valid = false;
         } else {
           fieldWrap.classList.remove('invalid');
+          input.removeAttribute('aria-invalid');
           errorEl.textContent = '';
         }
       }
@@ -74,10 +77,85 @@
         return;
       }
 
-      // No backend in this static build — simulate a successful send.
-      status.textContent = 'Thank you, ' + name.value.trim().split(' ')[0] + '! Your message has been received.';
-      status.className = 'form-status success';
-      form.reset();
+      var firstName = name.value.trim().split(' ')[0];
+
+      // Honeypot: real visitors never see this field. Pretend success and send nothing.
+      var trap = document.getElementById('website');
+      if (trap && trap.value) {
+        status.textContent = 'Thank you, ' + firstName + '! Your message has been received.';
+        status.className = 'form-status success';
+        form.reset();
+        return;
+      }
+
+      var endpoint = (form.getAttribute('data-endpoint') || '').trim();
+      var waNumber = (form.getAttribute('data-whatsapp') || '').replace(/\D/g, '').replace(/^0+/, '');
+      var details = {
+        name: name.value.trim(),
+        email: email.value.trim(),
+        message: message.value.trim()
+      };
+      var waUrl = waNumber
+        ? 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(
+            'Enquiry from the Arivagam School of Nursing website\n' +
+            'Name: ' + details.name + '\n' +
+            'Email: ' + details.email + '\n' +
+            'Message: ' + details.message
+          )
+        : '';
+
+      function addWhatsAppLink(label) {
+        if (!waUrl) return;
+        var a = document.createElement('a');
+        a.href = waUrl;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = label;
+        a.style.textDecoration = 'underline';
+        status.appendChild(document.createTextNode(' '));
+        status.appendChild(a);
+      }
+
+      // Option 1: a form endpoint is configured (data-endpoint on the form) -> send it there.
+      if (endpoint) {
+        var submitBtn = form.querySelector('button[type="submit"]');
+        submitBtn.disabled = true;
+        status.textContent = 'Sending your message...';
+        status.className = 'form-status';
+        var controller = new AbortController();
+        var timer = setTimeout(function () { controller.abort(); }, 10000);
+        fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(details),
+          signal: controller.signal
+        }).then(function (res) {
+          if (!res.ok) throw new Error('Request failed');
+          status.textContent = 'Thank you, ' + firstName + '! Your message has been received.';
+          status.className = 'form-status success';
+          form.reset();
+        }).catch(function () {
+          status.textContent = 'We could not send your message. Please try again, or send it on WhatsApp.';
+          status.className = 'form-status error';
+          addWhatsAppLink('Open WhatsApp');
+        }).then(function () {
+          clearTimeout(timer);
+          submitBtn.disabled = false;
+        });
+        return;
+      }
+
+      // Option 2 (default): no endpoint yet -> hand the message to WhatsApp so it is really delivered.
+      if (waUrl) {
+        status.textContent = 'Opening WhatsApp with your message. Press Send there to deliver it.';
+        status.className = 'form-status success';
+        addWhatsAppLink('Open WhatsApp');
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+
+      status.textContent = 'This form is not connected yet. Please call or email us instead.';
+      status.className = 'form-status error';
     });
   }
 })();

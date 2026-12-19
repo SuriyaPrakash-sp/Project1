@@ -3,12 +3,75 @@
 
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
     content="About Arivagam School of Nursing — our mission, vision, and milestones in GNM and DMLT education in Tamil Nadu." />
   <meta name="theme-color" content="#0b2e4a" />
   <title>About | Arivagam School of Nursing</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="canonical" href="https://arivagam.org/about" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Arivagam School of Nursing" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:title" content="About | Arivagam School of Nursing" />
+  <meta property="og:description" content="About Arivagam School of Nursing — our mission, vision, and milestones in GNM and DMLT education in Tamil Nadu." />
+  <meta property="og:url" content="https://arivagam.org/about" />
+  <meta property="og:image" content="https://arivagam.org/images/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "EducationalOrganization",
+      "@id": "https://arivagam.org/#org",
+      "name": "Arivagam School of Nursing",
+      "url": "https://arivagam.org/",
+      "description": "Nursing and medical laboratory technology education in Tamil Nadu: GNM and DMLT programs.",
+      "logo": "https://arivagam.org/images/logo.jpeg",
+      "image": "https://arivagam.org/images/og-image.jpg",
+      "foundingDate": "2023",
+      "telephone": "+919865185095",
+      "email": "arivagam2022@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Mettur Road, 1912, Rana Nagar Rd",
+        "addressLocality": "Kuruppanaickenpalayam",
+        "addressRegion": "Tamil Nadu",
+        "postalCode": "638301",
+        "addressCountry": "IN"
+      },
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=Arivagam+School+of+Nursing+Kuruppanaickenpalayam+Tamil+Nadu+638301",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "admissions",
+          "telephone": "+919865185095",
+          "email": "arivagam2022@gmail.com"
+        },
+        {
+          "@type": "ContactPoint",
+          "contactType": "admissions",
+          "telephone": "+919842718881"
+        }
+      ]
+    },
+    {
+      "@type": "AboutPage",
+      "@id": "https://arivagam.org/about#page",
+      "url": "https://arivagam.org/about",
+      "name": "About Arivagam School of Nursing",
+      "about": {
+        "@id": "https://arivagam.org/#org"
+      }
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="/styles.css" />
 </head>
 
 <body>
@@ -40,7 +103,7 @@
     <section class="section container">
       <div class="section-head">
         <p class="eyebrow">Who We Are</p>
-        <h3 class="section-title">About Our College</h3>
+        <h1 class="section-title">About Our College</h1>
         <p>Arivagam School of Nursing is a modern institution dedicated to providing exceptional education and
           healthcare research facilities. With experienced faculty, world-class infrastructure, and a focus on
           innovation, we prepare students for real-world challenges in nursing and medical laboratory technology.</p>
@@ -48,12 +111,12 @@
 
       <div class="grid-2" style="margin-bottom:64px;">
         <div class="card">
-          <h4>Our Mission</h4>
+          <h2>Our Mission</h2>
           <p>To train compassionate, competent healthcare professionals equipped with the clinical skill and ethical
             grounding that patients deserve.</p>
         </div>
         <div class="card">
-          <h4>Our Vision</h4>
+          <h2>Our Vision</h2>
           <p>To be a recognised centre of healthcare education in Tamil Nadu, known for outcomes, integrity, and
             student care.</p>
         </div>
@@ -61,7 +124,7 @@
 
       <div class="section-head">
         <p class="eyebrow">Our Journey</p>
-        <h3 class="section-title">Milestones so far</h3>
+        <h2 class="section-title">Milestones so far</h2>
       </div>
       <div class="timeline">
         <div class="tl-item">
@@ -114,6 +177,7 @@
           <a href="/about">About</a>
           <a href="/services">Services</a>
           <a href="/contact">Contact</a>
+          <a href="/privacy">Privacy</a>
         </nav>
         <div class="footer-col">
           <h5>Contact</h5>
@@ -128,7 +192,7 @@
     </div>
   </footer>
 
-  <script src="main.js"></script>
+  <script src="/main.js"></script>
 </body>
 
 </html>
